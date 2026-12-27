@@ -1,0 +1,116 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --butter: #F7E56B;
+  --tomato: #F43B2F;
+  --electric: #2949F5;
+  --offwhite: #F5F1E8;
+  --ink: #171717;
+  --pickle: #A8BD48;
+}
+
+html {
+  overflow-x: clip;
+  scroll-behavior: auto;
+}
+
+body {
+  overflow-x: clip;
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  background-color: var(--offwhite);
+  color: var(--ink);
+}
+
+/* Custom pointer cursor only on fine-pointer devices */
+@media (pointer: fine) {
+  .has-custom-cursor,
+  .has-custom-cursor a,
+  .has-custom-cursor button {
+    cursor: none;
+  }
+}
+
+.font-display-tight {
+  font-family: 'Archivo Black', Impact, sans-serif;
+  letter-spacing: -0.04em;
+  line-height: 0.9;
+}
+
+.text-outline-ink {
+  -webkit-text-stroke: 2px #171717;
+  color: transparent;
+}
+
+.text-outline-offwhite {
+  -webkit-text-stroke: 2px #F5F1E8;
+  color: transparent;
+}
+
+/* Squash and stretch tactile button feedback */
+.btn-tactile {
+  transition: transform 140ms cubic-bezier(0.2, 0, 0, 1), box-shadow 140ms cubic-bezier(0.2, 0, 0, 1), background-color 140ms ease;
+}
+
+.btn-tactile:hover {
+  transform: translate(-2px, -2px) scaleX(1.02) scaleY(0.98);
+}
+
+.btn-tactile:active {
+  transform: translate(3px, 3px) scaleX(0.96) scaleY(1.04);
+}
+
+/* Slow continuous rotation for curved SVG text */
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 22s linear infinite;
+}
+
+.animate-spin-reverse {
+  animation: spin-slow 18s linear infinite reverse;
+}
+
+/* Click ripple */
+@keyframes ripple-burst {
+  0% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.8);
+    opacity: 0;
+  }
+}
+
+.click-ripple {
+  animation: ripple-burst 520ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .animate-spin-slow,
+  .animate-spin-reverse {
+    animation: none !important;
+  }
+  .btn-tactile {
+    transition: none !important;
+  }
+}
+
+/* Hide horizontal scrollbar on mobile crisis track while preserving swipe */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
